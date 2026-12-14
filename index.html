@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a33">
+  <meta name="description" content="رِفاد — رحلتي في طلب العلم والقرآن">
+  <title>رِفاد | رحلتي في طلب العلم والقرآن</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icon-192.png" alt="شعار رِفاد">
+        <div><strong>رِفاد</strong><small>رحلتي في طلب العلم والقرآن</small></div>
+      </div>
+      <button class="icon-btn" id="exportBtn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية">⇩</button>
+    </header>
+
+    <section class="welcome panel">
+      <div>
+        <p class="eyebrow">بسم الله نبدأ</p>
+        <h1>خطوةٌ ثابتة، ولو كانت صفحة.</h1>
+        <p class="muted">كل قراءة صادقة تُضاف إلى رحلتك.</p>
+      </div>
+      <div class="welcome-mark">رِ</div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab active" data-tab="home">الرئيسية</button>
+      <button class="tab" data-tab="books">مكتبتي</button>
+      <button class="tab" data-tab="quran">الورد القرآني</button>
+      <button class="tab" data-tab="records">سجلّي</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="section-head"><div><p class="eyebrow">لوحة الرحلة</p><h2>أهلاً برحلتك في رِفاد</h2></div><span class="date-pill" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>كتب أتممتها</span><strong id="statCompleted">0</strong><small>على رف الإنجاز</small></article>
+          <article class="stat-card"><span>صفحات قرأتها</span><strong id="statPages">0</strong><small>من جميع الكتب</small></article>
+          <article class="stat-card"><span>أيام القراءة</span><strong id="statDays">0</strong><small>أيام موثّقة</small></article>
+          <article class="stat-card"><span>إنجاز الورد</span><strong id="statQuran">0%</strong><small>من الخطة الحالية</small></article>
+        </div>
+        <div class="panel progress-panel">
+          <div class="section-head"><div><p class="eyebrow">كتابك الحالي</p><h3 id="homeBookTitle">لم تضيفي كتاباً بعد</h3></div><span class="gold-tag" id="homeBookPercent">0%</span></div>
+          <div class="progress-track"><span id="homeBookBar"></span></div>
+          <p class="muted small" id="homeBookMeta">أضيفي كتابك الأول لتبدئي تسجيل القراءة.</p>
+          <button class="primary-btn" data-go="books">متابعة مكتبتي</button>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">ورد اليوم</p><h3>صلة يومية بالقرآن</h3></div><span class="quran-symbol">۞</span></div>
+          <div class="today-quran" id="homeQuranSummary">لم تُضبط خطة الورد بعد.</div>
+          <button class="secondary-btn" data-go="quran">فتح الورد القرآني</button>
+        </div>
+        <p class="gentle-note">ليس المقصود أن لا يفوتك يوم أبداً؛ المقصود أن تعودي كلما انشغلتِ.</p>
+      </section>
+
+      <section class="view" id="view-books">
+        <div class="section-head"><div><p class="eyebrow">رفوف المعرفة</p><h2>مكتبتي</h2><p class="muted">أضيفي كتبك الورقية، وسجّلي ما قرأتِه منها.</p></div></div>
+        <div class="subtabs">
+          <button class="subtab active" data-book-filter="reading">قيد القراءة</button>
+          <button class="subtab" data-book-filter="completed">رف الإنجاز</button>
+        </div>
+        <div id="booksList" class="book-list"></div>
+        <button class="primary-btn full" id="addBookBtn">＋ إضافة كتاب</button>
+
+        <div class="panel form-panel hidden" id="bookFormPanel">
+          <div class="section-head"><h3 id="bookFormTitle">كتاب جديد</h3><button class="text-btn" id="closeBookForm">إغلاق</button></div>
+          <form id="bookForm">
+            <input type="hidden" id="bookId">
+            <label>اسم الكتاب<input id="bookName" required maxlength="120" placeholder="مثال: فتح المجيد على شرح كتاب التوحيد"></label>
+            <label>المؤلف <span class="optional">اختياري</span><input id="bookAuthor" maxlength="100" placeholder="اسم المؤلف"></label>
+            <label>عدد صفحات الكتاب<input id="bookTotal" type="number" min="1" max="100000" required value="500"></label>
+            <label>ملاحظات عن الكتاب <span class="optional">اختياري</span><textarea id="bookDescription" rows="2" placeholder="لماذا اخترتِ هذا الكتاب؟"></textarea></label>
+            <button class="primary-btn full" type="submit">حفظ الكتاب</button>
+          </form>
+        </div>
+        <div class="panel form-panel hidden" id="readingFormPanel">
+          <div class="section-head"><h3>تسجيل قراءة اليوم</h3><button class="text-btn" id="closeReadingForm">إغلاق</button></div>
+          <form id="readingForm">
+            <input type="hidden" id="readingBookId">
+            <label>عدد الصفحات التي قرأتِها اليوم<input id="readPages" type="number" min="1" required placeholder="حتى صفحة واحدة تُحسب"></label>
+            <label>تاريخ القراءة<input id="readDate" type="date" required></label>
+            <label>فائدة أو ملحوظة <span class="optional">اختياري</span><textarea id="readNote" rows="3" placeholder="اكتبي فائدة قصيرة أو موضعاً تريدين مراجعته"></textarea></label>
+            <button class="primary-btn full" type="submit">تسجيل الإنجاز</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-quran">
+        <div class="section-head"><div><p class="eyebrow">زاد القلب</p><h2>الورد القرآني</h2><p class="muted">خطة مرنة تناسب وقتك وموعد اختبارك.</p></div><span class="quran-symbol large">۞</span></div>
+        <div class="panel">
+          <div class="section-head"><h3>إعداد خطة الورد</h3><button class="text-btn" id="editQuranPlan">تعديل الخطة</button></div>
+          <div id="quranPlanDisplay"></div>
+          <div class="progress-track"><span id="quranProgressBar"></span></div>
+          <p class="muted small" id="quranProgressText"></p>
+          <form id="quranPlanForm" class="hidden">
+            <label>عدد صفحات المصحف في خطتك<input id="quranTotal" type="number" min="1" max="2000" value="604" required></label>
+            <label>الصفحات المستهدفة يومياً<input id="quranDaily" type="number" min="1" max="100" value="10" required></label>
+            <label>تاريخ بدء الخطة<input id="quranStart" type="date" required></label>
+            <label>موعد الاختبار أو الموعد المستهدف <span class="optional">اختياري</span><input id="quranDeadline" type="date"></label>
+            <p class="hint">يمكنك تغيير عدد الصفحات حسب المصحف الذي تقرئين منه. لا يلزم اعتماد عدد ثابت إن كانت خطتك مختلفة.</p>
+            <button class="primary-btn full" type="submit">حفظ الخطة</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">تسجيل اليوم</p><h3>ماذا أنجزتِ من الورد؟</h3></div></div>
+          <form id="quranLogForm">
+            <label>عدد الصفحات المقروءة<input id="quranRead" type="number" min="1" required placeholder="اكتبي ما قرأتِه فعلاً"></label>
+            <label>تاريخ القراءة<input id="quranDate" type="date" required></label>
+            <label>ملاحظة أو موضع مراجعة <span class="optional">اختياري</span><textarea id="quranNote" rows="2" placeholder="مثلاً: موضع أحتاج إلى تثبيته"></textarea></label>
+            <button class="primary-btn full" type="submit">تسجيل الورد</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>إن فاتك يوم</h3>
+          <p class="muted">لا تجعلي فوات يوم سبباً لترك بقية الأيام. يعرض رِفاد مقدار ما تبقى، ويمكنك توزيع الزيادة على أيام قادمة أو تعديل الهدف اليومي.</p>
+          <div class="recovery-box" id="recoveryBox">ابدئي بتسجيل خطتك وقراءتك ليظهر اقتراح الاستدراك.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-records">
+        <div class="section-head"><div><p class="eyebrow">أثر الخطوات</p><h2>سجلّي</h2><p class="muted">كل ما سجلتِه محفوظ على هذا الجهاز.</p></div></div>
+        <div class="panel"><h3>سجل قراءة الكتب</h3><div id="bookHistory" class="history-list"></div></div>
+        <div class="panel"><h3>سجل الورد القرآني</h3><div id="quranHistory" class="history-list"></div></div>
+        <div class="panel backup-panel"><h3>حفظ بياناتك</h3><p class="muted small">البيانات محفوظة محلياً في المتصفح. صدّري نسخة احتياطية بين حين وآخر، خاصة قبل تغيير الهاتف أو المتصفح.</p><button class="secondary-btn full" id="exportBtn2">تصدير نسخة احتياطية</button><label class="import-label">استيراد نسخة سابقة<input type="file" id="importFile" accept="application/json"></label></div>
+      </section>
+    </main>
+    <footer>رِفاد · رحلتي في طلب العلم والقرآن <span>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
